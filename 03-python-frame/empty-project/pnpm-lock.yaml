@@ -8,7 +8,7 @@ importers:
 
   .: {}
 
-  demo/login-demo:
+  web-demo/login-demo:
     dependencies:
       '@ant-design/icons':
         specifier: ^6.3.1
@@ -45,7 +45,7 @@ importers:
         specifier: ^8.1.0
         version: 8.1.0(@types/node@24.13.2)
 
-  demo/upload:
+  web-demo/upload:
     dependencies:
       '@ant-design/icons':
         specifier: ^6.3.1
