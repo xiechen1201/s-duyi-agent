@@ -3,6 +3,7 @@ import logging
 from contextlib import asynccontextmanager
 from collections.abc import AsyncIterator
 
+# 禁用 uvicorn 的默认日志记录
 logging.getLogger("uvicorn.error").disabled = True
 logging.getLogger("uvicorn.access").disabled = True
 
