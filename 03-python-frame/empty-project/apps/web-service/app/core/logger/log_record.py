@@ -70,9 +70,11 @@ class LogRecord:
     message: str
     duration_ms: float = 0.0
 
+    # 魔术方法，用于在实例初始化后执行一些操作
     def __post_init__(self) -> None:
         self._start_time: float = time.perf_counter()
 
+    # 通过 emit 方法记录日志记录
     def _emit(self, level: LogLevel, exc: Exception | None = None) -> None:
         data = asdict(self)
         message = data.pop("message")
