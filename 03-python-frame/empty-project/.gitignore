@@ -23,7 +23,6 @@ __pycache__/
 build/
 *.egg-info/
 .venv/
-.env
 
 # db
 .db
