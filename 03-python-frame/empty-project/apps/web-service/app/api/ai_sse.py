@@ -7,6 +7,7 @@ from starlette.responses import StreamingResponse
 
 from app.core.auth import get_current_user, security_scheme
 from app.core.database import get_db, get_session_factory
+from app.core.logger.log_record import LogRecord
 from app.schema.ai import AiSendMessageRequest
 from app.service.ai_service import AiService
 
@@ -28,8 +29,11 @@ async def initialize_conversation(
             async for chunk in svc.initialize(user.id, product_id):
                 yield f"data: {chunk}\n\n"
         except BusinessException as e:
+            # 自行处理异常，因为迭代的时候整个请求流程都已经结束了
+            LogRecord(f"初始化对话失败：{e.detail or e.message}").warning()
             yield f"event: error\ndata: {e.message}\n\n"
         except Exception as e:
+            LogRecord("初始化对话时发生未知异常").error(exc=e)
             yield f"event: error\ndata: 未知异常\n\n"
 
     return StreamingResponse(event_stream(), media_type="text/event-stream")

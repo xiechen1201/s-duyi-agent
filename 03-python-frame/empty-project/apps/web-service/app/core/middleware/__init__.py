@@ -19,3 +19,4 @@ def register_middleware(app: FastAPI) -> None:
             app.add_middleware(callable_obj, **kwargs)  # type: ignore[arg-type]
         else:
             app.middleware("http")(callable_obj, **kwargs)  # type: ignore[type-var]
+            app.middleware("websocket")(callable_obj, **kwargs)  # type: ignore[type-var]

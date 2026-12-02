@@ -18,6 +18,8 @@ async def ai_websocket(
     token: str = Query(...),
 ):
     await websocket.accept()  # 协议升级
+
+    # token 验证
     db = get_session_factory()()
     try:
         user = await get_user_from_token(token, db)
@@ -25,11 +27,15 @@ async def ai_websocket(
         await db.close()
         await websocket.close(code=1008, reason="认证失败")
         return
+
+    # 验证通过，先关闭 DB，需要的时候再打开
     await db.close()
     user_id = user.id
 
     try:
         while True:
+            # 接收消息
+            # 直到收到有效消息，继续执行 await 后续代码
             raw = await websocket.receive_text()
             try:
                 data = json.loads(raw)
@@ -39,8 +45,10 @@ async def ai_websocket(
                 )
                 continue
 
+            # 正常处理消息
             action = data.get("action")
 
+            # 初始化对话
             if action == "initialize":
                 db = get_session_factory()()
                 try:
@@ -56,6 +64,9 @@ async def ai_websocket(
                 finally:
                     await db.close()
 
+                continue
+
+            # 发送消息
             elif action == "send_message":
                 content = data.get("content", "").strip()
                 if not content:
@@ -79,7 +90,7 @@ async def ai_websocket(
                     )
                 finally:
                     await db.close()
-
+                    
             else:
                 await websocket.send_json(
                     {"type": "error", "message": f"未知操作: {action}"}
