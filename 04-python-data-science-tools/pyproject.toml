@@ -7,7 +7,9 @@ authors = [
     { name = "xiechen-macbook-2", email = "2501869423@qq.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "numpy==2.5.1",
+]
 
 [project.scripts]
 04-python-data-science-tools = "04_python_data_science_tools:main"
