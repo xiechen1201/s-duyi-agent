@@ -12,6 +12,7 @@ dependencies = [
     "pydantic-settings>=2.16.4",
     "python-dotenv==1.2.2",
     "requests==2.34.2",
+    "tavily-python>=0.8.5",
     "tiktoken==0.13.0",
     "transformers==5.14.1",
 ]
@@ -21,3 +22,8 @@ dev = ["jupyter>=1.1.1"]
 
 [tool.uv]
 package = false
+
+[tool.uv.workspace]
+members = [
+    "synthesize-demo",
+]
