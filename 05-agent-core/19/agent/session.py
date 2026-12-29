@@ -2,7 +2,7 @@ import json
 import uuid
 from pathlib import Path
 
-
+# 会话类
 class Session:
     def __init__(self, tools=[]):
         self.id = str(uuid.uuid4())
